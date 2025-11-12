@@ -1,0 +1,44 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<h2 class="text-center mb-4">Ваш кошик</h2>
+{% if cart %}
+<table class="table">
+<tr><th>Товар</th><th>Кількість</th><th>Ціна</th><th>Разом</th></tr>
+{% for key, item in cart.items %}
+<tr>
+  <td>{{ item.name }}</td>
+  <td>{{ item.quantity }}</td>
+  <td>{{ item.price }} грн</td>
+  <td>{{ item.price|floatformat:2|add:""|add:item.quantity|floatformat:2 }}</td>
+</tr>
+{% endfor %}
+<tr>
+  <td colspan="3"><strong>Всього:</strong></td>
+  <td><strong>{{ total }} грн</strong></td>
+</tr>
+</table>
+
+
+<button class="btn btn-success mb-3" id="showCheckout">Оформити замовлення</button>
+
+
+<div id="checkoutForm" style="display:none;">
+  <form method="post" action="{% url 'checkout' %}">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="Ваше ім’я" required class="form-control mb-2">
+    <input type="text" name="phone" placeholder="Номер телефону" required class="form-control mb-2">
+    <button type="submit" class="btn btn-primary">Підтвердити замовлення</button>
+  </form>
+</div>
+
+<script>
+document.getElementById('showCheckout').addEventListener('click', function() {
+    document.getElementById('checkoutForm').style.display = 'block';
+    this.style.display = 'none';
+});
+</script>
+
+{% else %}
+<p>Кошик порожній.</p>
+{% endif %}
+{% endblock %}

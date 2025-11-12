@@ -1,0 +1,56 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+
+<style>
+.carousel-item img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  margin: 0 auto;
+  background-color: #f8f9fa;
+}
+</style>
+
+
+<div id="georgiaCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+  <div class="carousel-inner" style="max-height: 400px; overflow: hidden;">
+
+    <div class="carousel-item active">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdolNgFBmfmTqWt5lliVSVECTscpsQQmZacw&s" class="d-block w-100" >
+    </div>
+
+    <div class="carousel-item">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARMAAAC3CAMAAAAGjUrGAAAAElBMVEXy1wEAfb8UhcIAfMERhKzj0wamn7mjAAAAzUlEQVR4nO3QsQGAQAwAoejr/ivb52o7GIG52eZic1JOykk5KSflpJyUk3JSTspJOSkn5aSclJNyUk7KSTkpJ+WknJSTclJOykk5KSflpJyUk3JSTspJOSkn5aSclJNyUk7KSTkpJ+WknJSTclJOykk5KSflpJyUk3JSTspJOSkn5aSclJNyUk7KSTkpJ+WknJSTclJOykk5KSflpJyUk3JSTspJOSkn5aSc1By2edjmZRsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB+8wHNSm2TtXZEWgAAAABJRU5ErkJggg==" class="d-block w-100" >
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#georgiaCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#georgiaCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<section class="container text-center my-5">
+  <h2 class="fw-bold mb-3">Грузія У Нас</h2>
+  <p class="fs-5">
+    Це чарівний заклад, де зустрічаються аромат свіжоспечених хачапурі, добрий настрій і справжня грузинська гостинність.
+    Ми створили місце, де тепло домашнього вогнища поєднується зі смаком Кавказу.
+    Кожен наш візит — це маленька подорож у серце Тбілісі, де час сповільнюється, а посмішки — щирі.
+  </p>
+
+  <h3 class="fw-bold mt-5 mb-3">Чому ми найкращі</h3>
+  <p class="fs-5">
+     <strong>Смак традицій.</strong> Ми готуємо хачапурі, хінкалі за оригінальними грузинськими рецептами.
+    <br> <strong>Справжня гостинність.</strong> Ми зустрічаємо кожного гостя так, ніби він наш старий друг.
+    <br> <strong>Свіжість і якість.</strong> Кожен продукт добираємо з любов’ю, щоб смак був незабутнім.
+    <br><br>
+    <em>“Грузія У Нас” — це не просто ресторан. Це місце, де їжа стає історією, а люди — родиною.</em>
+  </p>
+</section>
+
+{% endblock %}

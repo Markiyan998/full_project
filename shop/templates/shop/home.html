@@ -1,0 +1,29 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<h1>Ласкаво просимо до "Грузія у НАС"!</h1>
+<p>Спробуйте справжню грузинську кухню: хачапурі, хінкалі, напої та багато іншого.</p>
+
+{% for category in categories %}
+<h2>{{ category.name }}</h2>
+<div class="row">
+  {% for product in category.products.all %}
+  <div class="col-md-3 mb-3">
+    <div class="card h-100">
+      {% if product.image %}
+      <img src="{{ product.image.url }}" class="card-img-top" style="height:200px; object-fit:cover;" alt="{{ product.name }}">
+      {% endif %}
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">{{ product.name }}</h5>
+        <p class="card-text">{{ product.price }} грн</p>
+        <form method="post" action="{% url 'add_to_cart' product.id %}" class="mt-auto">
+          {% csrf_token %}
+          <input type="number" name="quantity" value="1" min="1" class="form-control mb-2">
+          <button type="submit" class="btn btn-primary w-100">Додати в кошик</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endfor %}
+{% endblock %}
